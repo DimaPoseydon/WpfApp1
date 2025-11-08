@@ -7,7 +7,18 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <Button x:Name="Button1" Content="Hello World!" Height="100" Width="100" Click="Button1_Сlick1"/>
-        <TextBox HorizontalAlignment="Center" Height="20" Margin="0,310,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="100"/>
+        <TextBox HorizontalAlignment="Left" Margin="168,88,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
+        <TextBlock HorizontalAlignment="Left" Margin="351,30,0,0" TextWrapping="Wrap" Text="Регистрация" VerticalAlignment="Top"/>
+        <TextBlock HorizontalAlignment="Left" Margin="167,69,0,0" TextWrapping="Wrap" Text="Имя пользователя:" VerticalAlignment="Top"/>
+        <TextBlock HorizontalAlignment="Left" Margin="167,128,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Text="Юзернейм(видимый вс"/><Run Language="ru-ru" Text="ем)"/><LineBreak/><Run Language="ru-ru"/></TextBlock>
+        <TextBox HorizontalAlignment="Left" Margin="168,147,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
+        <TextBlock HorizontalAlignment="Left" Margin="168,197,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="ru-ru" Text="Почта:"/></TextBlock>
+        <TextBox HorizontalAlignment="Left" Margin="167,221,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
+        <TextBlock HorizontalAlignment="Left" Margin="167,277,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="ru-ru" Text="Пароль:"/></TextBlock>
+        <TextBox HorizontalAlignment="Left" Margin="167,301,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
+        <TextBlock HorizontalAlignment="Left" Margin="168,344,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="ru-ru" Text="Подтвердите пароль:"/></TextBlock>
+        <TextBox HorizontalAlignment="Left" Margin="167,368,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
+        <Button Content="Зарегестрироваться" HorizontalAlignment="Left" Height="50" Width="200" Margin="372,303,0,0" VerticalAlignment="Top" IsEnabled="True" IsDefault="True" RenderTransformOrigin="-1.514,1.21" Click="Button_Click_1"/>
+        <Button Content="Отмена" HorizontalAlignment="Left" Height="50" Width="200" Margin="372,368,0,0" VerticalAlignment="Top" IsEnabled="True" IsCancel="True" RenderTransformOrigin="-1.514,1.21" Click="Button_Click"/>
     </Grid>
 </Window>
