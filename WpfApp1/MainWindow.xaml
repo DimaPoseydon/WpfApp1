@@ -7,18 +7,38 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <TextBox HorizontalAlignment="Left" Margin="168,88,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <TextBlock HorizontalAlignment="Left" Margin="351,30,0,0" TextWrapping="Wrap" Text="Регистрация" VerticalAlignment="Top"/>
-        <TextBlock HorizontalAlignment="Left" Margin="167,69,0,0" TextWrapping="Wrap" Text="Имя пользователя:" VerticalAlignment="Top"/>
-        <TextBlock HorizontalAlignment="Left" Margin="167,128,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Text="Юзернейм(видимый вс"/><Run Language="ru-ru" Text="ем)"/><LineBreak/><Run Language="ru-ru"/></TextBlock>
-        <TextBox HorizontalAlignment="Left" Margin="168,147,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <TextBlock HorizontalAlignment="Left" Margin="168,197,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="ru-ru" Text="Почта:"/></TextBlock>
-        <TextBox HorizontalAlignment="Left" Margin="167,221,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <TextBlock HorizontalAlignment="Left" Margin="167,277,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="ru-ru" Text="Пароль:"/></TextBlock>
-        <TextBox HorizontalAlignment="Left" Margin="167,301,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <TextBlock HorizontalAlignment="Left" Margin="168,344,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="ru-ru" Text="Подтвердите пароль:"/></TextBlock>
-        <TextBox HorizontalAlignment="Left" Margin="167,368,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <Button Content="Зарегестрироваться" HorizontalAlignment="Left" Height="50" Width="200" Margin="372,303,0,0" VerticalAlignment="Top" IsEnabled="True" IsDefault="True" RenderTransformOrigin="-1.514,1.21" Click="Button_Click_1"/>
-        <Button Content="Отмена" HorizontalAlignment="Left" Height="50" Width="200" Margin="372,368,0,0" VerticalAlignment="Top" IsEnabled="True" IsCancel="True" RenderTransformOrigin="-1.514,1.21" Click="Button_Click"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="187*"/>
+            <ColumnDefinition Width="613*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.Background>
+            <ImageBrush ImageSource="/photo_2025-11-10_22-30-05.jpg"/>
+        </Grid.Background>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="143*"/>
+            <RowDefinition Height="288*"/>
+        </Grid.RowDefinitions>
+        <TextBox x:Name="FirstNumber" HorizontalAlignment="Left" IsReadOnly="True" Margin="44,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" SelectionTextBrush="#FF11EBF5" Background="#FFD7DA2A"/>
+        <TextBox x:Name="SecondNumber" HorizontalAlignment="Left" IsReadOnly="True" Margin="80,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" Grid.Column="1" Background="#FFD7DA2A"/>
+        <TextBox x:Name="Result" HorizontalAlignment="Left" IsReadOnly="True" Margin="297,40,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" Grid.Column="1" Background="#FFF12684"/>
+        <TextBlock x:Name="Operator" HorizontalAlignment="Left" Margin="0,42,0,0" TextWrapping="Wrap" Text="Действие" VerticalAlignment="Top" Grid.Column="1" Foreground="#FF3BDCC5"/>
+        <TextBlock HorizontalAlignment="Left" Margin="248,40,0,0" TextWrapping="Wrap" Text="=" VerticalAlignment="Top" TextAlignment="Center" Grid.Column="1" Foreground="#FF3BDCC5"/>
+        <Button x:Name="Button1" Content="1" HorizontalAlignment="Left" Margin="44,56,0,0" VerticalAlignment="Top" Grid.Row="1" Width="40" Click="SelectNumber_Click" Background="#FF2ADAB9"/>
+        <Button x:Name="Button2" Content="2" HorizontalAlignment="Left" Margin="124,56,0,0" VerticalAlignment="Top" Grid.Row="1" Width="40" Click="SelectNumber_Click" Background="#FF2ADAB9"/>
+        <Button x:Name="Button3" Content="3" HorizontalAlignment="Left" Margin="24,56,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="40" Click="SelectNumber_Click" Grid.Column="1" Background="#FF2ADAB9"/>
+        <Button x:Name="Button4" Content="4" HorizontalAlignment="Left" Margin="44,99,0,0" VerticalAlignment="Top" Grid.Row="1" Width="40" Click="SelectNumber_Click" Background="#FF2ADAB9"/>
+        <Button x:Name="Button5" Content="5" HorizontalAlignment="Left" Margin="124,99,0,0" VerticalAlignment="Top" Grid.Row="1" Width="40" Click="SelectNumber_Click" Background="#FF2ADAB9"/>
+        <Button x:Name="Button6" Content="6" HorizontalAlignment="Left" Margin="24,99,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="40" Grid.Column="1" Click="SelectNumber_Click" Background="#FF2ADAB9"/>
+        <Button x:Name="Button7" Content="7" HorizontalAlignment="Left" Margin="44,145,0,0" VerticalAlignment="Top" Grid.Row="1" Width="40" Click="SelectNumber_Click" Background="#FF2ADAB9"/>
+        <Button x:Name="Button8" Content="8" HorizontalAlignment="Left" Margin="124,145,0,0" VerticalAlignment="Top" Grid.Row="1" Width="40" Click="SelectNumber_Click" Background="#FF2ADAB9"/>
+        <Button x:Name="Button9" Content="9" HorizontalAlignment="Left" Margin="24,145,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="40" Grid.Column="1" Click="SelectNumber_Click" Background="#FF2ADAB9"/>
+        <Button x:Name="Button0" Content="0" HorizontalAlignment="Left" Margin="124,194,0,0" VerticalAlignment="Top" Grid.Row="1" Width="40" Click="SelectNumber_Click" Background="#FF2ADAB9"/>
+        <Button x:Name="Plus" Content="+" HorizontalAlignment="Left" Margin="128,56,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="60" Grid.Column="1" Click="SelectOperator_Click" Background="#FFAD4949"/>
+        <Button x:Name="Minus" Content="-" HorizontalAlignment="Left" Margin="128,99,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="60" Grid.Column="1" Click="SelectOperator_Click" Background="#FF3ECA76"/>
+        <Button x:Name="Umnozhit" Content="*" HorizontalAlignment="Left" Margin="128,145,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="60" Grid.Column="1" Click="SelectOperator_Click" Background="#FFAC54E4"/>
+        <Button x:Name="Delit" Content="/" HorizontalAlignment="Left" Margin="128,191,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="60" Grid.Column="1" Click="SelectOperator_Click" Background="#FF99248B"/>
+        <Button x:Name="Ravno" Content="=" HorizontalAlignment="Left" Margin="232,93,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Height="93" Width="110" Grid.Row="1" Grid.Column="1" Click="Ravno_Click" Background="#FF5CDC32"/>
+        <Button x:Name="Sbros" Content="-" HorizontalAlignment="Left" Margin="14,194,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="60" Grid.Column="1" Click="Sbros_Click" Background="#FF3ECA76"/>
+
     </Grid>
 </Window>
