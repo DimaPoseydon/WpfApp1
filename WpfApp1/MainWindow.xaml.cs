@@ -56,6 +56,7 @@ namespace WpfApp1
             currentOperator = button.Content.ToString();
             operatorSelected = true;
             isFirstNumber = false;
+            operator.Text = currentOperator;
 
         }
 
