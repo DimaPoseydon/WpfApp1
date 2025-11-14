@@ -38,7 +38,7 @@
         <Button x:Name="Umnozhit" Content="*" HorizontalAlignment="Left" Margin="128,145,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="60" Grid.Column="1" Click="SelectOperator_Click" Background="#FFAC54E4"/>
         <Button x:Name="Delit" Content="/" HorizontalAlignment="Left" Margin="128,191,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="60" Grid.Column="1" Click="SelectOperator_Click" Background="#FF99248B"/>
         <Button x:Name="Ravno" Content="=" HorizontalAlignment="Left" Margin="232,93,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Height="93" Width="110" Grid.Row="1" Grid.Column="1" Click="Ravno_Click" Background="#FF5CDC32"/>
-        <Button x:Name="Sbros" Content="-" HorizontalAlignment="Left" Margin="14,194,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="60" Grid.Column="1" Click="Sbros_Click" Background="#FF3ECA76"/>
+        <Button x:Name="Sbros" Content="сброс" HorizontalAlignment="Left" Margin="14,194,0,0" VerticalAlignment="Top" RenderTransformOrigin="1.295,0.989" Grid.Row="1" Width="60" Grid.Column="1" Click="Sbros_Click" Background="#FF3ECA76"/>
 
     </Grid>
 </Window>
