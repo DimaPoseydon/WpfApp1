@@ -24,20 +24,28 @@ namespace WpfApp1
         {
             InitializeComponent();
         }
-
-        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
+                
+        public void Otvet_Click(object sender, RoutedEventArgs e)
         {
+            double correctAnswers = 0;
+            double totalQuestions = 15;
 
-        }
+            RadioButton[] correctRadioButtons =
+            {CorrectAnswer1, CorrectAnswer2, CorrectAnswer3,
+            CorrectAnswer4, CorrectAnswer5, CorrectAnswer6,
+            CorrectAnswer7, CorrectAnswer8, CorrectAnswer9,
+            CorrectAnswer10, CorrectAnswer11, CorrectAnswer12,
+            CorrectAnswer13, CorrectAnswer14, CorrectAnswer15
+            };
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            this.Close();
-        }
-
-        private void Button_Click_1(object sender, RoutedEventArgs e)
-        {
-            MessageBox.Show("Вы зарегестрировались!");
+            foreach (RadioButton radiobutton in correctRadioButtons)
+            {
+                if (radiobutton != null && radiobutton.IsChecked == true)
+                {
+                    correctAnswers++;
+                }
+            }           
+            MessageBox.Show($"Правильных ответов: {correctAnswers} из {totalQuestions}" + $" Результат: {(correctAnswers / totalQuestions * 100):F1}%");
         }
     }
 }
