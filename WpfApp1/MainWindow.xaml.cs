@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,15 +21,20 @@ namespace WpfApp1
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+
+        private string name;
+
+        public MainWindow(string name)
         {
             InitializeComponent();
+            this.name = name;
         }
-                
+
         public void Otvet_Click(object sender, RoutedEventArgs e)
         {
             double correctAnswers = 0;
             double totalQuestions = 15;
+            
 
             RadioButton[] correctRadioButtons =
             {CorrectAnswer1, CorrectAnswer2, CorrectAnswer3,
@@ -44,8 +50,16 @@ namespace WpfApp1
                 {
                     correctAnswers++;
                 }
-            }           
-            MessageBox.Show($"Правильных ответов: {correctAnswers} из {totalQuestions}" + $" Результат: {(correctAnswers / totalQuestions * 100):F1}%");
+            }
+            double percent = correctAnswers / totalQuestions * 100;
+            MessageBox.Show($"Правильных ответов: {correctAnswers} из {totalQuestions}" + $" Результат: {percent:F1}%");
+            SafeResultToFile(name, correctAnswers, totalQuestions, percent);
+        }
+
+        public void SafeResultToFile(string name, double correctAnswers, double totalQuestions, double percent)
+        {
+            string ResultTest = $"Пользователь: {name}, Количество правильных ответов: {correctAnswers} из {totalQuestions} возможных. Результат: {percent}";
+            File.AppendAllText("C:\\Users\\777\\Desktop\\ResultTest.txt", ResultTest); // второе имя переменной которая сохранится
         }
     }
 }
