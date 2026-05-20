@@ -1,0 +1,44 @@
+from tkinter import *
+
+MainWindow = Tk()
+MainWindow.config(bg="Black")
+MainWindow.title("Напоминалка To Do")
+MainWindow.geometry("800x600")
+MainWindow.resizable(False, False)
+
+MainWindow.columnconfigure(0, weight=1)
+
+label_main = Label(text="Мои текущие задачи", fg="yellow", bg="black", font=("Arial", 24, "underline"), anchor="w")
+label_main.grid(row=0, column=0, pady=10, padx=50, sticky="w")
+
+label1 = Label(text="Прошло 741 дней от Крутая лаба", fg="Red", bg="black", font=("Arial", 12), anchor="w")
+label1.grid(row=1, column=0, pady=2, padx=50, sticky="w")
+
+label2 = Label(text="Прошло 740 дней от Что-то произойдёт", fg="Red", bg="black", font=("Arial", 12), anchor="w")
+label2.grid(row=2, column=0, pady=2, padx=50, sticky="w")
+
+label3 = Label(text="Прошло 479 день от Окончание карантина", fg="Red", bg="black", font=("Arial", 12), anchor="w")
+label3.grid(row=3, column=0, pady=2, padx=50, sticky="w")
+
+label4 = Label(text="Прошло 150 дней от Начало следующего семестра", fg="Red", bg="black", font=("Arial", 12), anchor="w")
+label4.grid(row=4, column=0, pady=2, padx=50, sticky="w")
+
+label5 = Label(text="Прямо щаз происходит Скоро экзамен", fg="Orange", bg="black", font=("Arial", 12), anchor="w")
+label5.grid(row=5, column=0, pady=2, padx=50, sticky="w")
+
+label6 = Label(text="Осталось 139 дней до Навестить бабушку", fg="Green", bg="black", font=("Arial", 12), anchor="w")
+label6.grid(row=6, column=0, pady=2, padx=50, sticky="w")
+
+label7 = Label(text="Осталось 170 дней до Сходить в кино", fg="Green", bg="black", font=("Arial", 12), anchor="w")
+label7.grid(row=7, column=0, pady=2, padx=50, sticky="w")
+
+label8 = Label(text="Осталось 200 дней до Новый 2024 год", fg="Green", bg="black", font=("Arial", 12), anchor="w")
+label8.grid(row=8, column=0, pady=2, padx=50, sticky="w")
+
+label9 = Label(text="Остался 211 дней до Пришельцы атакуют Землю", fg="Green", bg="black", font=("Arial", 12), anchor="w")
+label9.grid(row=9, column=0, pady=2, padx=50, sticky="w")
+
+label10 = Label(text="Осталось 328 дней до Надо сдать лабу", fg="Green", bg="black", font=("Arial", 12), anchor="w")
+label10.grid(row=10, column=0, pady=2, padx=50, sticky="w")
+
+MainWindow.mainloop()
