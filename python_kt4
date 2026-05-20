@@ -1,0 +1,134 @@
+class User:
+
+    role = "user"
+    count = 0
+
+    def __init__(self, name, login, password, strength):
+        self._name = name
+        self._login = login
+        self._password = password
+        self._strength = strength
+
+        if type(self) == User:
+            User.count += 1
+
+    def name(self):
+        return self._name
+    
+    def set_name(self, new_name):
+        self._name = new_name
+
+    def login(self):
+        return self._login
+    
+    def set_login(self, new_login):
+        print("Логин менять незя")
+
+    def password(self):
+        return "*" * len(self._password)
+    
+    def set_password(self, new_password):
+        self._password = new_password
+
+    def strength(self):
+        return self._strength
+    
+    def set_strength(self, new_strength):
+        self._strength = new_strength
+
+    def showinfo(self):
+        print(f"Name: {self.name()}, Login: {self.login()}")
+
+    def __lt__(self, other):
+        return self._strength < other._strength
+
+    def __gt__(self, other):
+        return self._strength > other._strength
+
+    def __eq__(self, other):
+        return self._strength == other._strength
+    
+    def __getattr__(self, name):
+        return f"Неизвестное свойство {name}"
+
+    def __setattr__(self, name, value):
+        if name.startswith('_'):
+            super().__setattr__(name, value)
+        elif name == 'name':
+            self._name = value
+        elif name == 'password':
+            self._password = value
+        elif name == 'strength':
+            self._strength = value
+        elif name == 'login':
+            print("Невозможно изменить логин!")
+        else:
+            print(f"Неизвестное свойство {name}")
+
+
+class SuperUser(User):
+
+    role = "admin"
+    count = 0
+
+    def __init__(self, name, login, password, role, strength):
+        super().__init__(name, login, password, strength)
+
+        self._role = role
+
+        SuperUser.count += 1
+
+    def role(self):
+            return self._role
+    
+    def set_role(self, new_role):
+        self._role = new_role
+
+    def showinfo(self):
+        print(f"Name: {self.name()}, Login: {self.login()}")
+
+    def __setattr__(self, name, value):
+        if name.startswith('_'):
+            super().__setattr__(name, value)
+        elif name == 'name':
+            self._name = value
+        elif name == 'password':
+            self._password = value
+        elif name == 'strength':
+            self._strength = value
+        elif name == 'role':
+            self._role = value
+        elif name == 'login':
+            print("Невозможно изменить логин!")
+        else:
+            print(f"Неизвестное свойство {name}")
+
+user1 = User('Paul McCartney', 'paul', '1234', 3)
+user2 = User('George Harrison', 'george', '5678', 2)
+user3 = User('Richard Starkey', 'ringo', '8523', 3)
+admin = SuperUser('John Lennon', 'john', '0000', 'admin', 5)
+
+user1.showinfo()
+admin.showinfo()
+
+users = User.count
+admins = SuperUser.count
+
+print(f'Всего обычных пользователей: {users}')
+print(f'Всего супер-пользователей: {admins}')
+
+print(user1 < user2)
+print(admin > user3)
+print(user1 == user3)
+
+user3.set_name('Ringo Star')
+user1.set_password('Pa$$w0rd')
+
+print(user3.name())
+print(user2.password())
+print(user2.login())
+
+user2.set_login('geo')
+
+print(user1.grade)
+admin.grade = 10
