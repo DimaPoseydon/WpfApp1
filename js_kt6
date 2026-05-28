@@ -1,0 +1,112 @@
+// задание 1
+let phones = [ 
+    '590.423.4568', 
+    '650.124.7234', 
+    '650.507.9879', 
+    '011.44.1343.529268', 
+    '011.44.1344.478968', 
+    '011.44.1644.429267', 
+    '11.44.1343.52', 
+    '11.44.1643.52' ]
+
+for (let number of phones){
+    let lastDot = number.lastIndexOf(".");
+    let wordWithStar = number.substring(0, lastDot + 1)
+    let firstNumber = number[lastDot + 1]
+    let itog = wordWithStar + firstNumber + "****"
+    console.log(itog)
+}
+console.log("=".repeat(20))
+// задание 2
+let phones_2 = [ 
+    '4000 0012 0056 9499', 
+    '4000 0013 5456 7379', 
+    '4000 0014 1456 9869', 
+    '4000 0015 3466 7859', 
+    '4000 0016 3556 6899', 
+    '4000 0017 4456 4699']
+
+for (let number_2 of phones_2){
+    let beginning = number_2.slice(0, 4)
+    let ending = number_2.slice(-4)
+    let itog_2 = beginning + "*****" + ending
+    console.log(itog_2)
+}
+console.log("=".repeat(20))
+// задание 3
+let prices = [ 
+    'Цена товара - 1200$', 
+    'Стоимость - 500$', 
+    'Цена не определена', '9999',
+    'Ценовая категория - больше 300$',
+    'Цена за услугу 500 EUR',
+    '150$',
+]
+
+function getInfo(prices){
+    massive = []
+    count_price = 0
+    count_end_baks = 0
+
+    for (strings of prices){
+        if (strings.startsWith("Цена")){
+            count_price += 1
+        }
+        if (strings.endsWith("$")){
+            count_end_baks += 1
+        }
+    }
+
+    massive.push(count_price)
+    massive.push(count_end_baks)
+
+    return massive
+}
+
+console.log(getInfo(prices))
+console.log("=".repeat(20))
+// задание 4
+function kingSayd(string){
+    if (string.startsWith("Король сказал:")){
+        return console.log(string)
+    } else{
+        return console.log("Король сказал: " + string)
+    }
+}
+
+kingSayd("Всех казнить!!")
+kingSayd("Король сказал: всех под ружье!")
+console.log("=".repeat(20))
+// задание 5
+function isFridayToday() {
+    let today = new Date()
+    let whatDayToday = today.getDay()
+    
+    switch(whatDayToday) {
+        case 5:
+            console.log("Сегодня пятница!")
+            break
+        case 6:
+            console.log("Пятница была вчера")
+            break
+        case 4:
+            console.log("Пятница завтра!")
+            break
+        default:
+            let daysToFriday = (5 - whatDayToday + 7) % 7
+            
+            let word
+            if (daysToFriday === 1) {
+                word = "день"
+            } else if (daysToFriday >= 2 && daysToFriday <= 4) {
+                word = "дня"
+            } else {
+                word = "дней"
+            }
+            
+            console.log(`Пятница будет через ${daysToFriday} ${word}.`)
+            break
+    }
+}
+
+isFridayToday()
