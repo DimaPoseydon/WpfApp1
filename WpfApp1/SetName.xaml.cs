@@ -15,20 +15,23 @@ using System.Windows.Shapes;
 namespace WpfApp1
 {
     /// <summary>
-    /// Логика взаимодействия для Window1.xaml
+    /// Логика взаимодействия для SetName.xaml
     /// </summary>
-    public partial class Window1 : Window
+    public partial class SetName : Window
     {
-        public Window1()
+        public SetName()
         {
             InitializeComponent();
-        }       
+        }
 
-        private void Button2_click2(object sender, RoutedEventArgs e)
+
+        private void GoToTest_Click(object sender, RoutedEventArgs e)
         {
-            Window1 window1 = new Window1();
-            window1.Show();
+            string name = GetName.Text;                      
+            MainWindow mainWindow = new MainWindow(name);
             this.Close();
+            mainWindow.Show();
+
         }
     }
 }
