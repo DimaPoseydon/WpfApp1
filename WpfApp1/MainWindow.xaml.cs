@@ -25,19 +25,86 @@ namespace WpfApp1
             InitializeComponent();
         }
 
-        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
+        public string currentOperator = "";
+        public bool isFirstNumber = true;
+        public bool operatorSelected = false;
+        public double result = 0;
+
+        private void SelectNumber_Click(object sender, RoutedEventArgs e)
         {
+            Button button = (Button)sender;
+            string SelectNumber = button.Content.ToString();
+
+            if (isFirstNumber)
+            {
+                FirstNumber.Text += SelectNumber;
+            }
+            else
+            {
+                SecondNumber.Text += SelectNumber;
+            }
+        }
+
+        private void SelectOperator_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(FirstNumber.Text))
+            {
+                MessageBox.Show("Строка чисел пуста", "err", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            Button button = (Button)sender;
+            currentOperator = button.Content.ToString();
+            operatorSelected = true;
+            isFirstNumber = false;
+            operator.Text = currentOperator;
 
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void Ravno_Click(object sender, RoutedEventArgs e)
         {
-            this.Close();
+            if (string.IsNullOrEmpty(FirstNumber.Text) || string.IsNullOrEmpty(SecondNumber.Text) || string.IsNullOrEmpty(currentOperator))
+            {
+                MessageBox.Show("Строчки чисел или оператора пусты", "err", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            double FirstNum = Convert.ToInt32((FirstNumber.Text));
+            double SecondNum = Convert.ToInt32((SecondNumber.Text));
+
+            switch (currentOperator)
+            {
+                case "+":
+                    result = FirstNum + SecondNum;
+                    break;
+                case "-":
+                    result = FirstNum - SecondNum;
+                    break;
+                case "*":
+                    result = FirstNum * SecondNum;
+                    break;
+                case "/":
+                    if (SecondNum == 0)
+                    {
+                        MessageBox.Show("Делить на 0 нельзя", "err", MessageBoxButton.OK, MessageBoxImage.Error);
+                        return;
+                    }
+                    else
+                    {
+                        result = FirstNum / SecondNum;
+                        break;
+                    }               
+            }
+            Result.Text = result.ToString();           
         }
 
-        private void Button_Click_1(object sender, RoutedEventArgs e)
+        private void Sbros_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Вы зарегестрировались!");
+            FirstNumber.Text = "";
+            SecondNumber.Text = "";
+            Result.Text = "";
+            currentOperator = "";
+            isFirstNumber = true;
+            operatorSelected = false;
+
         }
     }
 }
