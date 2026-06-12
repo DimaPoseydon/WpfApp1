@@ -7,18 +7,146 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <TextBox HorizontalAlignment="Left" Margin="168,88,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <TextBlock HorizontalAlignment="Left" Margin="351,30,0,0" TextWrapping="Wrap" Text="Регистрация" VerticalAlignment="Top"/>
-        <TextBlock HorizontalAlignment="Left" Margin="167,69,0,0" TextWrapping="Wrap" Text="Имя пользователя:" VerticalAlignment="Top"/>
-        <TextBlock HorizontalAlignment="Left" Margin="167,128,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Text="Юзернейм(видимый вс"/><Run Language="ru-ru" Text="ем)"/><LineBreak/><Run Language="ru-ru"/></TextBlock>
-        <TextBox HorizontalAlignment="Left" Margin="168,147,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <TextBlock HorizontalAlignment="Left" Margin="168,197,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="ru-ru" Text="Почта:"/></TextBlock>
-        <TextBox HorizontalAlignment="Left" Margin="167,221,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <TextBlock HorizontalAlignment="Left" Margin="167,277,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="ru-ru" Text="Пароль:"/></TextBlock>
-        <TextBox HorizontalAlignment="Left" Margin="167,301,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <TextBlock HorizontalAlignment="Left" Margin="168,344,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="ru-ru" Text="Подтвердите пароль:"/></TextBlock>
-        <TextBox HorizontalAlignment="Left" Margin="167,368,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" TextChanged="TextBox_TextChanged"/>
-        <Button Content="Зарегестрироваться" HorizontalAlignment="Left" Height="50" Width="200" Margin="372,303,0,0" VerticalAlignment="Top" IsEnabled="True" IsDefault="True" RenderTransformOrigin="-1.514,1.21" Click="Button_Click_1"/>
-        <Button Content="Отмена" HorizontalAlignment="Left" Height="50" Width="200" Margin="372,368,0,0" VerticalAlignment="Top" IsEnabled="True" IsCancel="True" RenderTransformOrigin="-1.514,1.21" Click="Button_Click"/>
+        
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="10">
+                <TextBlock Text="Тест по игре Rust" FontSize="20" FontWeight="Black" TextAlignment="Center" Margin="0,0,0,20"/>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="1. В каком году игра вышла в релиз в Steam?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="2016" GroupName="Question1" Margin="5"/>
+                        <RadioButton Content="2017" GroupName="Question1" Margin="5"/>
+                        <RadioButton Content="2018" GroupName="Question1" x:Name="CorrectAnswer1" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="2. Какой предмет дается для добычи ресурсов в начале игры?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="Палка" GroupName="Question2" Margin="5"/>
+                        <RadioButton Content="Камень" GroupName="Question2" x:Name="CorrectAnswer2" Margin="5"/>
+                        <RadioButton Content="Молоток" GroupName="Question2" Margin="5"/>
+                        <RadioButton Content="Ничего" GroupName="Question2" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="3. Сколько дается кол-во ресусрсов при подборе его с земли?(классический сервер)" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="25" GroupName="Question3" Margin="5"/>
+                        <RadioButton Content="50" GroupName="Question3" x:Name="CorrectAnswer3" Margin="5"/>
+                        <RadioButton Content="75" GroupName="Question3" Margin="5"/>
+                        <RadioButton Content="100" GroupName="Question3" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="4. Какое РТ спавнится всегда в пустынном биоме?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="Ракетная шахта" GroupName="Question4" Margin="5"/>
+                        <RadioButton Content="Космодром" GroupName="Question4" Margin="5"/>
+                        <RadioButton Content="Гигантский экскаватор" GroupName="Question4" x:Name="CorrectAnswer4" Margin="5"/>
+                        <RadioButton Content="Невтяная вышка" GroupName="Question4" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="5. Сколько падает ресурсов с добычи камня, если фармить буром?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                            <RadioButton Content="500" GroupName="Question5" Margin="5"/>
+                            <RadioButton Content="600" GroupName="Question5" Margin="5"/>
+                            <RadioButton Content="750" GroupName="Question5" Margin="5"/>
+                            <RadioButton Content="1000" GroupName="Question5" x:Name="CorrectAnswer5" Margin="5"/>
+                        </StackPanel>
+                    </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="6. Сколько надо сачелей для рейда металл двери?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="2" GroupName="Question6" Margin="5"/>
+                        <RadioButton Content="4" GroupName="Question6" x:Name="CorrectAnswer6" Margin="5"/>
+                        <RadioButton Content="5" GroupName="Question6" Margin="5"/>
+                        <RadioButton Content="6" GroupName="Question6" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="7. Из чего крафтится лук?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="Дерево, скотч веревка" GroupName="Question7" Margin="5"/>
+                        <RadioButton Content="Дерево, веревка, металл" GroupName="Question7" Margin="5"/>
+                        <RadioButton Content="Дерево, ткань, кости" GroupName="Question7" Margin="5"/>
+                        <RadioButton Content="Дерево, ткань" GroupName="Question7" x:Name="CorrectAnswer7" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="8. На чем работает весь транспорт в Rust?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="Бензин" GroupName="Question8" Margin="5"/>
+                        <RadioButton Content="Дизель" GroupName="Question8" Margin="5"/>
+                        <RadioButton Content="Топливо Низкого Качества" GroupName="Question8" x:Name="CorrectAnswer8" Margin="5"/>
+                        <RadioButton Content="Солярка" GroupName="Question8" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="9. Сколько уровней карт в Rust?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="3" GroupName="Question9" x:Name="CorrectAnswer9" Margin="5"/>
+                        <RadioButton Content="4" GroupName="Question9" Margin="5"/>
+                        <RadioButton Content="5" GroupName="Question9" Margin="5"/>
+                        <RadioButton Content="6" GroupName="Question10" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="10. Какого цвета самая редкая карта в Rust?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="Зеленый" GroupName="Question10" Margin="5"/>
+                        <RadioButton Content="Желтый" GroupName="Question10" Margin="5"/>
+                        <RadioButton Content="Синий" GroupName="Question10" Margin="5"/>
+                        <RadioButton Content="Красный" GroupName="Question10" x:Name="CorrectAnswer10" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="11. Сколько стоит миникоптер скрапа?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="300" GroupName="Question11" Margin="5"/>
+                        <RadioButton Content="600" GroupName="Question11" Margin="5"/>
+                        <RadioButton Content="750" GroupName="Question11" x:Name="CorrectAnswer11" Margin="5"/>
+                        <RadioButton Content="900" GroupName="Question11" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="12. Сколько требует электроэнергии турель?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="2" GroupName="Question12" Margin="5"/>
+                        <RadioButton Content="5" GroupName="Question12" Margin="5"/>
+                        <RadioButton Content="10" GroupName="Question12" x:Name="CorrectAnswer12" Margin="5"/>
+                        <RadioButton Content="15" GroupName="Question12" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="13. У какого оружия максимальный урон из списка?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="СКС" GroupName="Question13" x:Name="CorrectAnswer13" Margin="5"/>
+                        <RadioButton Content="Кустарный пистолет-пулемет" GroupName="Question13" Margin="5"/>
+                        <RadioButton Content="Пистолет-пулемет томпсона" GroupName="Question13" Margin="5"/>
+                        <RadioButton Content="Револьвер" GroupName="Question13" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                <StackPanel>
+                    <TextBlock Text="14. Чему равен стак ресурсов(дерево, металл, сера, камень и тд.)?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                    <RadioButton Content="100" GroupName="Question14" Margin="5"/>
+                    <RadioButton Content="500" GroupName="Question14" Margin="5"/>
+                    <RadioButton Content="1000" GroupName="Question14" x:Name="CorrectAnswer14" Margin="5"/>
+                    <RadioButton Content="5000" GroupName="Question14" Margin="5"/>
+                </StackPanel>
+                </Border>
+                <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="15. На каком движке написана игра?" FontWeight="Black" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                        <RadioButton Content="Source" GroupName="Question15" Margin="5"/>
+                        <RadioButton Content="Unity" GroupName="Question15" x:Name="CorrectAnswer15" Margin="5"/>
+                        <RadioButton Content="Unreal Engine" GroupName="Question15" Margin="5"/>
+                        <RadioButton Content="Glacier" GroupName="Question15" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Button Content="Ответить" FontSize="14" Padding="20" HorizontalAlignment="Center" Click="Otvet_Click" Background="Yellow"/>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </Window>
